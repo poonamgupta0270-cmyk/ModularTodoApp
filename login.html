@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Modular Todo App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="module">
+    import { Navbar } from './navbar.js';
+    import { Footer } from './footer.js';
+
+    const root = document.getElementById('root');
+    root.appendChild(Navbar());
+
+    const main = document.createElement('main');
+    main.className = 'container';
+    main.innerHTML = `
+      <h2>Login</h2>
+      <form id="loginForm" class="card">
+        <label>Email<input id="email" type="email" required /></label>
+        <label>Password<input id="password" type="password" required /></label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Login</button>
+          <a class="btn ghost" href="signup.html">Create account</a>
+        </div>
+      </form>
+    `;
+    root.appendChild(main);
+    root.appendChild(Footer());
+
+    const loginForm = main.querySelector('#loginForm');
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.email === email && u.password === password);
+      if (!user) { alert('Invalid credentials'); return; }
+
+      localStorage.setItem('currentUser', JSON.stringify({ id: user.id, name: user.name, email: user.email }));
+      alert('Login successful');
+      window.location.href = 'todos.html';
+    });
+  </script>
+</body>
+</html>

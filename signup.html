@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Signup - Modular Todo App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="module">
+    import { Navbar } from './navbar.js';
+    import { Footer } from './footer.js';
+
+    const root = document.getElementById('root');
+    root.appendChild(Navbar());
+
+    const main = document.createElement('main');
+    main.className = 'container';
+    main.innerHTML = `
+      <h2>Create account</h2>
+      <form id="signupForm" class="card">
+        <label>Full name<input id="name" required /></label>
+        <label>Email<input id="email" type="email" required /></label>
+        <label>Password<input id="password" type="password" required /></label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Signup</button>
+          <a class="btn ghost" href="login.html">Go to Login</a>
+        </div>
+      </form>
+      <p class="muted">User details stored in localStorage (demo only).</p>
+    `;
+    root.appendChild(main);
+    root.appendChild(Footer());
+
+    const signupForm = main.querySelector('#signupForm');
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+
+      if (!name || !email || !password) { alert('Please fill all fields'); return; }
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+      if (users.some(u => u.email === email)) {
+        alert('Email already registered. Please login.');
+        return;
+      }
+
+      users.push({ id: Date.now(), name, email, password });
+      localStorage.setItem('users', JSON.stringify(users));
+      alert('Signup successful. Please login.');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
